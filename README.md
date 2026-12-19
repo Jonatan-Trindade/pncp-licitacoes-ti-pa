@@ -55,6 +55,25 @@ flowchart LR
 | 6. Consulta | `06_responder.py`, `06_responder_ollama.ipynb` | Recupera trechos, classifica a contratação e a esfera, e exporta os resultados |
 | 7. Auditoria | `analise.ipynb` | Confere esferas, itens fora do objeto e duplicidades, e gera os CSVs auditados |
 
+### Banco vetorial e busca semântica
+
+Os documentos são quebrados em trechos (*chunking*) e cada trecho vira um vetor (*embedding*) guardado no **ChromaDB**, em disco, na pasta `data/chroma/` (coleção `editais_ti_pa`). A pergunta também vira um vetor, e o banco devolve os trechos mais próximos em significado, mesmo quando a palavra exata não aparece.
+
+- **Modelo de embeddings:** `intfloat/multilingual-e5-small`, multilíngue (funciona bem em português) e leve o bastante para rodar em CPU. Usa os prefixos `passage: ` nos trechos e `query: ` nas perguntas, como o modelo pede.
+- **Chunking:** trechos de cerca de 1.800 caracteres, com sobreposição de 250, cortados de preferência em fim de parágrafo ou de frase.
+- **Similaridade:** distância de cosseno, com vetores normalizados.
+- **Metadados por trecho:** órgão, objeto da contratação, valores estimado e homologado, modalidade, datas, município e número de controle do PNCP. Eles permitem filtrar e deduplicar por contratação.
+- **Tamanho atual:** 776 documentos e 12.473 trechos.
+- **Busca combinada:** a similaridade semântica é combinada com um filtro por palavra-chave, porque nomes de equipamentos (como "switch" ou "firewall") pedem correspondência exata.
+
+### RAG e o papel do LLM
+
+O projeto implementa as duas metades de um RAG: **recuperação** (busca semântica no ChromaDB, combinada com filtro por palavra-chave) e **geração** (um LLM local via Ollama, `qwen2.5:3b`, que usa os trechos recuperados). A geração é **opcional**, ativada por `usar_llm=True`. Por padrão, a classificação é determinística.
+
+**Por que o LLM não é o padrão:** nos testes, o modelo de 3B omitiu fontes, trocou o nome de órgãos (escreveu "Transporte" no lugar de "Trânsito") e classificou o mesmo caso de formas diferentes entre execuções. Para uma tarefa em que cada rótulo precisa ser auditável, isso não serve. Por isso a decisão passou para regras explicáveis (regex no objeto e heurística por janela de texto), com o LLM apenas como apoio nos casos em que o termo só aparece no texto do edital.
+
+Com um modelo maior (por exemplo, `qwen2.5:7b`), a camada de geração tende a ficar mais confiável, mas isso ainda não foi validado neste projeto.
+
 ## Classificação
 
 Cada resultado recebe um rótulo de **tipo** e uma tag de **esfera**.
