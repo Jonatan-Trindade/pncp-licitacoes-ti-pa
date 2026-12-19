@@ -1,0 +1,28 @@
+# Python / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Ambientes e segredos
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Sistema / editores
+desktop.ini
+Thumbs.db
+.DS_Store
+.ipynb_checkpoints/
+
+# Dados brutos, índices e saídas pesadas
+data/raw/
+data/chroma/
+data/processed/textos/
+
+# Artefatos temporários de download
+*.part

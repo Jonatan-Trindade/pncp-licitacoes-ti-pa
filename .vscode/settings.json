@@ -1,0 +1,18 @@
+{
+  "workbench.colorTheme": "HearthCode Ember Dark",
+  "window.titleBarStyle": "custom",
+  "vscode_vibrancy.theme": "Default Dark",
+  "vscode_vibrancy.type": "acrylic",
+  "vscode_vibrancy.opacity": 0.80,
+  "vscode_vibrancy.preventThemeCheck": true,
+  "vscode_vibrancy.disableThemeFixes": true,
+  "editor.fontFamily": "'SF Mono', 'JetBrains Mono', Consolas, monospace",
+  "editor.fontSize": 14,
+  "editor.lineHeight": 22,
+  "editor.fontLigatures": true,
+  "workbench.fontAliasing": "antialiased",
+  "editor.smoothScrolling": true,
+  "workbench.list.smoothScrolling": true,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on"
+}
