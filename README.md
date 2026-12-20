@@ -53,7 +53,7 @@ flowchart LR
 | 4. Texto | `04_extrair_texto.ipynb` | Detecta o formato real (pdf, docx, xlsx, zip, html) e extrai o texto, com `pymupdf` para PDF |
 | 5. Indexação | `05_indexar.py`, `05_indexar.ipynb` | *Chunking* e embeddings com `intfloat/multilingual-e5-small`, gravados no ChromaDB |
 | 6. Consulta | `06_responder.py`, `06_responder_ollama.ipynb` | Recupera trechos, classifica a contratação e a esfera, e exporta os resultados |
-| 7. Auditoria | `analise.ipynb` | Confere esferas, itens fora do objeto e duplicidades, e gera os CSVs auditados |
+| 7. Auditoria | `analise.ipynb` | Confere esferas, itens fora do objeto e duplicidades, e gera os CSVs auditados: data/processed/resultados_pncp_pa.csv: saída completa do pipeline. data/processed/resultados_pncp_pa_auditado.csv: amostra de 25 registros com as 5 linhas fora do objeto revisadas manualmente no PNCP. Ambos alimentam o dashboard do Power BI.|
 
 ### Banco vetorial e busca semântica
 
