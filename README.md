@@ -1,5 +1,10 @@
 # Licitações de TI no Pará: busca semântica + auditoria (PNCP)
 
+<p align="center">
+  <img src="figs/dashboard_pncp_ti_pa_preview.png" alt="Preview do Dashboard Power BI" width="100%">
+</p>
+
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20DB-orange)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
